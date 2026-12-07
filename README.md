@@ -34,9 +34,10 @@ Ein Artikel, Nachfrage D je Tag Poisson mit Mittel μ, Verkauf y = min(D, P) mit
 je Tag unbemerkt (nur negative Fehler). Der Buchbestand B sinkt nur mit den Verkäufen; **Phantombestand** X = B − P ≥ 0. Aufgefüllt wird nach dem Buchbestand auf S (Lieferzeit 0). **Anfangszustand:** Am Tag 1 liegt das Regal voll und das System stimmt
 (P₁ = B₁ = S, X₁ = 0, Zähler der Nullverkaufsregel 0; der Filter glaubt sicher an P = S). Ein Tag läuft in der Reihenfolge Verkauf, Schwund, (Zählung), Auffüllen. Eine **Zählung** setzt
 B := P am Tagesende nach dem Schwund (Preis c). Horizont H = 364 Tage; am Ende gibt es genau eine Jahresinventur, die in jeder Regel anfällt und c kostet (nur beim Orakel kostet jede Zählung 0, auch diese).
-Kosten je Tag = (p · entgangene Nachfrage + h · Bestand nach Schwund + c · Zählungen) / H mit p = 1 (Einheit: ein entgangener
-Verkauf; in den Filterformeln der App steht p zusätzlich für einen möglichen Regalbestand), Lagerkosten h = 0,05 und Zählpreis c = 1 (Kosten einer Zählung in Einheiten eines entgangenen Verkaufs) als Standard (beides Regler).
+Kosten je Tag = (p · entgangene Nachfrage + h · Bestand nach Schwund + c · Zählungen) / H mit p = 1 als reiner Recheneinheit (ein entgangener
+Verkauf ist die Einheit; p ist weder Umsatz noch Marge noch ein Eurobetrag; in den Filterformeln der App steht p zusätzlich für einen möglichen Regalbestand), Lagerkosten h = 0,05 und Zählpreis c = 1 (Kosten einer Zählung in Einheiten eines entgangenen Verkaufs) als Standard (beides Regler).
 Die Lagerkosten gelten für den Bestand nach Verkauf und Schwund, **vor** dem Auffüllen desselben Tages; aufgefüllte Stücke gehen erst am Folgetag in die Lagerkosten ein, soweit sie nach dem Verkauf dieses Tages noch im Regal liegen.
+Das ist eine Festlegung der Demo und nicht weiter begründet; eine Umstellung auf den Bestand nach dem Auffüllen würde die Befunde ändern und ist nicht gerechnet.
 Die Kosten je Tag sind eine Zufallsgröße (Nachfrage und Schwund sind zufällig); alle Kosten-, Verlust- und Zählzahlen dieser README sind Erwartungswerte (exakte Kette) bzw. Mittel über simulierte Artikel, auch die Zahl der Zählungen: Sie ist beim festen Zählabstand T fest,
 bei der Nullverkaufsregel und bei der Zählung bei Verdacht zufällig. Herleitung und Formeln stehen im Expander 📐 der App, mit Lesehilfe; der Expander 💬 In einfachen Worten fasst die Demo ohne Formeln zusammen ([ausführlich erklärt](https://sebastianhanisch.net/phantombestand-erklaert.html)).
 
@@ -110,11 +111,15 @@ Die gefrorenen Messungen (`phb_tab_regeln.json`, `phb_tab_bayes.json`) lassen si
 * **Nur negative Fehler.** Fehlbuchungen nach oben (das System zeigt weniger, als da ist), Falschwahl an der Kasse und Verderb sind nicht modelliert.
 * **Ein Artikel, Lieferzeit 0.** Mehrere Artikel mit gemeinsamer Zählung (Zählpreis je Gang), Lieferzeit, Regal gegen Lager, Mindestmengen und Auffüllen in Packungen fehlen.
 * **Nachfrage Poisson, konstant.** Ein Wochenprofil, Aktionen und Saison sind nicht Teil dieser Demo.
+* **Lagerkostenbasis und Recheneinheit.** Die Lagerkosten gelten für den Bestand nach Verkauf und Schwund, vor dem Auffüllen desselben Tages; das ist eine Festlegung der Demo und nicht weiter begründet.
+  Eine Umstellung auf den Bestand nach dem Auffüllen würde die Befunde ändern und ist nicht gerechnet. Der Satz p = 1 ist nur die Recheneinheit (ein entgangener Verkauf); er ist weder Umsatz noch Marge
+  noch ein Eurobetrag, und die Kosten der Demo sind keine Geldbeträge.
 * **Die Schwundrate ist eine Annahme.** In der Literatur ist dokumentiert, dass Buch und Regal auseinanderlaufen: Bei einem britischen Händler waren 39,4 % der Zählsätze negativ
-  (das System zeigte also mehr als vorhanden; Rekik u. a., ein Händler, 11 Läden, Volltext gelesen). Eine Rate je Stück und Tag lässt sich daraus nicht ableiten: Diese Demo übernimmt
+  (das System zeigte also mehr als vorhanden; Rekik u. a. 2026, Journal of Business Logistics 47(3), ein Händler, 11 Läden, Volltext der arXiv-Fassung gelesen). Eine Rate je Stück und Tag lässt sich daraus nicht ableiten: Diese Demo übernimmt
   keine Feldzahl als eigene Aussage.
-* **Quellen im Abstract-Stand.** Dass Buch und Regal in der Praxis abweichen (DeHoratius/Raman 2008), die Regelform „Inspektion nach Schwelle“ (Kök/Shang 2007) und die Schätzung des
-  Bestands aus Verkäufen (DeHoratius/Mersereau/Schrage 2008) sind bekannt; gelesen ist nur die Kurzfassung. Die Demo behauptet keine Neuheit der Methode.
+* **Quellen im Abstract-Stand.** Dass Buch und Regal in der Praxis abweichen (DeHoratius/Raman 2008, Management Science 54(4):627–641), die Regelform „Inspektion nach Schwelle“ (Kök/Shang 2007,
+  Manufacturing & Service Operations Management 9(2):185–205) und die Schätzung des Bestands aus Verkäufen (DeHoratius/Mersereau/Schrage 2008, Manufacturing & Service Operations Management 10(2):257–277)
+  sind bekannt; gelesen ist nur die Kurzfassung. Die Demo behauptet keine Neuheit der Methode.
 * **Ein Artikel, eine Rate.** Die Zellen und das Zufallsraster sind Rechenbeispiele über erfundene Raten, keine Stichprobe von Artikeln; die Zählungen („89 von 120“) gelten für diese 120 Zufallsinstanzen bei Zählpreis 1 und Lagerkosten 0,05.
 * **Filter und Inventur sind nicht gleich informiert.** Der Filter kennt Schwundrate und Nachfrage; die Inventur braucht beides nicht. Der Filter braucht Annahmen über Schwundrate und Nachfrage und gilt nur im Modell (ein Artikel, Lieferzeit 0); in den 24 geprüften Varianten falscher Annahmen (Rate Faktor 0,25 bis 4, μ Faktor 0,7 und 1,4, in 4 Zellen mit (μ; θ) = (1; 2 %), (1; 5 %), (0,5; 2 %), (2; 2 %)) blieb er in 23 billiger als die beste Inventur.
 
@@ -134,7 +139,7 @@ Die Zählung bei Verdacht ist nur für den Zählpreis 1 gemessen. Die Demo ist i
 
 ## Tests
 
-226 Tests (rund 75 Sekunden, ein Rechenkern), darunter:
+229 Tests (rund 75 Sekunden, ein Rechenkern), darunter:
 
 - **Orakel** (`tests/test_oracle_phantombestand.py`, 19 Tests, jeweils ein anderer Rechenweg): Kette über X gegen die Pfadsumme mit ausdrücklichem Buchbestand; Simulation gegen die Kette (|z| < 4); Überzeugung des Filters und Bestellmenge gegen eine Aufzählung mit Wörterbüchern; erwartete Kosten des Filters gegen die vollständige Aufzählung aller Verkaufsverläufe einer Kleinstinstanz; Filter über P gegen Filter über X ohne Deckel; Deckel 14 schlechter; Poisson- und Binomialtafeln gegen scipy (`importorskip`).
 - **Handbeispiele** (`tests/test_handbeispiele.py`, 20 Tests): H1 bis H8 von Hand oder geschlossen hergeleitet (drei Tage mit Gegenfall, ein Tag mit 3/e − 1 und 1/e, Bayes von Hand, Wartezeit auf k Nulltage, kleinster Fall, Pfadsumme, drei Definitionen von „fehlerhaft“, Nullverkaufsregel bei μ = 2).
@@ -177,6 +182,7 @@ Die Zählung bei Verdacht ist nur für den Zählpreis 1 gemessen. Die Demo ist i
 ## Bewusst nicht umgesetzt
 
 * **Positive Fehler** (Fehlbuchungen nach oben), **Lieferzeit** und Verzug, **mehrere Artikel** mit gemeinsamer Zählung, **Verderb**, Regal gegen Lager: nicht modelliert, nicht gemessen.
+* **Lagerkosten auf den Bestand nach dem Auffüllen:** nicht gerechnet; die Basis (Bestand nach Verkauf und Schwund, vor dem Auffüllen) ist eine Festlegung der Demo.
 * **Wochenprofil, Aktionen, Saison:** die Nachfrage ist konstant Poisson.
 * **Lernen der Rate und der Nachfrage aus den Daten:** der Filter bekommt beide als Annahme; Reiter 3 prüft nur, was falsche Annahmen kosten.
 * **Echte Daten und eine reale Schwundrate, Aussagen über reale Filialen oder Händler, RFID:** nicht Teil dieser Demo; es gibt kein Preset „wie bei einem Händler“.
@@ -187,12 +193,13 @@ Die Zählung bei Verdacht ist nur für den Zählpreis 1 gemessen. Die Demo ist i
 
 | Quelle | Gelesen | Verwendet für |
 |---|---|---|
-| Rekik, Oliva, Syntetos, Glock: arXiv 2506.05357 (dritte Fassung; Journal of Business Logistics 47(3), 2026, Zeitschriftenseite nicht gelesen) | Volltext (über einen Umsetzer) | nur die Richtung: bei einem britischen Händler (11 Läden) waren 39,4 % der Zählsätze negativ; keine Rate, keine Kalibrierung |
-| DeHoratius, Raman: „Inventory Record Inaccuracy: An Empirical Analysis“, Management Science 54(4), 2008, S. 627–641 | Abstract | Abweichungen zwischen Buch und Ist sind empirisch dokumentiert |
-| Kök, Shang: „Inspection and Replenishment Policies for Systems with Inventory Record Inaccuracy“, Manufacturing & Service Operations Management 9(2), 2007, S. 185–205 | Abstract | bekannte Regelform: Inspektion nach Schwelle |
-| DeHoratius, Mersereau, Schrage: „Retail Inventory Management When Records Are Inaccurate“, Manufacturing & Service Operations Management, 2008 | Abstract | bekannte Regelform: Überzeugung über den wahren Bestand aus den Verkäufen |
+| Rekik, Oliva, Syntetos, Glock: „Inventory record inaccuracy in grocery retailing: Impact of promotions and product perishability, and targeted effect of audits“, Journal of Business Logistics 47(3), e70079, 2026, doi 10.1111/jbl.70079 (gelesen: arXiv 2506.05357, dritte Fassung) | Volltext der arXiv-Fassung (Abschnitte 3 bis 5 und Tabellen 1 bis 4; der Text kam über einen Textumsetzer, einen Drittdienst); die Zeitschriftenfassung und die Verlagsseite sind nicht gelesen, die Angaben zur Zeitschrift stammen von einer Hochschulseite | nur die Richtung: bei einem britischen Händler (11 Läden) waren 39,4 % der Zählsätze negativ; keine Rate, keine Kalibrierung |
+| DeHoratius, Raman: „Inventory Record Inaccuracy: An Empirical Analysis“, Management Science 54(4), 2008, S. 627–641, doi 10.1287/mnsc.1070.0789 | Abstract (über die Literaturdatenbank IDEAS); Verlagsseite nicht erreichbar, Volltext nicht gelesen | Abweichungen zwischen Buch und Ist sind empirisch dokumentiert |
+| Kök, Shang: „Inspection and Replenishment Policies for Systems with Inventory Record Inaccuracy“, Manufacturing & Service Operations Management 9(2), 2007, S. 185–205, doi 10.1287/msom.1060.0136 | Abstract | bekannte Regelform: Inspektion nach Schwelle |
+| DeHoratius, Mersereau, Schrage: „Retail Inventory Management When Records Are Inaccurate“, Manufacturing & Service Operations Management 10(2), 2008, S. 257–277, doi 10.1287/msom.1070.0203 | Abstract bzw. Kurzfassung (über eine Suchzusammenfassung und einen Eintrag der Kellogg School); Heft und Seiten stammen daraus, Verlagsseite nicht erreichbar, Volltext nicht gelesen | bekannte Regelform: Überzeugung über den wahren Bestand aus den Verkäufen |
+| Raman, DeHoratius, Ton: „Execution: The Missing Link in Retail Operations“, California Management Review 43(3), 2001, S. 136–152 | nur Sekundärquelle: Zusammenfassung der Redaktion der Chicago Booth Review; der Aufsatz selbst ist nicht gelesen (die frei zugängliche Fassung ist ein Scan ohne Text) | Hintergrund (Abweichungen zwischen Buch und Ist bei Händlern); keine Zahl der Demo |
 
-Literaturwert-Tests gibt es nicht (keine Quelle mit einem Wert zu genau diesem Modell im Volltext); das ist offen.
+Literaturwert-Tests gibt es nicht (keine Quelle mit einem Wert zu genau diesem Modell im Volltext); das ist offen. Weitere Grundlagenliteratur zu Bestandsfehlern, die genannt wurde, ist **nicht gelesen**: Kang/Gershwin 2005 (eine Suche blieb ohne Treffer) und Chen/Mersereau 2015 (Titel und Fundstelle nicht geprüft).
 
 ## Lokal ausführen
 

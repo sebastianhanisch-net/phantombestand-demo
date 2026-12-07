@@ -118,7 +118,7 @@ with st.sidebar:
     st.markdown("**Kosten (Einheit: ein entgangener Verkauf)**")
     c_wert = st.number_input("Zählpreis c", *P.bounds("c_input"), step=0.1, key="c_input", help="Kosten einer Zählung in entgangenen Verkäufen.")
     h_wert = st.number_input("Lagerkosten h je Stück und Tag", *P.bounds("h_input"), step=0.005, format="%.3f", key="h_input",
-                             help="Kosten je Stück im Regal und Tag in entgangenen Verkäufen.")
+                             help="Kosten je Stück im Regal und Tag in entgangenen Verkäufen; gerechnet auf den Bestand nach Verkauf und Schwund, vor dem Auffüllen (Festlegung der Demo, nicht weiter begründet).")
     st.markdown("**Zufall**")
     seed = st.number_input("Zufalls-Seed", *P.bounds("seed_input"), key="seed_input", step=1, help="Startwert der Zufallszahlen für die Einzelpfade und die Simulationen.")
     st.button("🎲 Neue Zufallszahlen", width="stretch", on_click=P.randomize_seed)
@@ -377,7 +377,7 @@ with st.expander("📐 Mathematische Formulierung"):
 | $q_t$ | Auffüllmenge am Tag $t$ |
 | $S$ | Auffüllstand (Auffüllen nach Buchbestand bzw. nach der Schätzung) |
 | $\theta$, $h$, $c$ | Schwundrate je Stück und Tag, Lagerkosten je Stück und Tag, Zählpreis |
-| $p$ | in der Kostenformel der Strafkostensatz je entgangenem Verkauf ($p = 1$), in der Filterformel ein möglicher Regalbestand |
+| $p$ | in der Kostenformel die Recheneinheit ($p = 1$: ein entgangener Verkauf; weder Umsatz noch Marge noch ein Eurobetrag), in der Filterformel ein möglicher Regalbestand |
 | $b(p)$ | Überzeugung des Filters: Wahrscheinlichkeit, dass der Regalbestand $p$ ist |
 | $\ell(y \mid p)$ | Wahrscheinlichkeit, bei Bestand $p$ den Verkauf $y$ zu sehen |
 | $Z$ | Zahl der Zählungen im Jahr (einschließlich der Jahresinventur) |
@@ -393,7 +393,7 @@ with st.expander("📐 Mathematische Formulierung"):
     st.markdown("$$\\text{Zählung am Ende von Tag } t:\\quad B_t' := P_t'$$")
     st.markdown("$$q_t = \\max(0,\\ S - B_t'), \\qquad P_{t+1} = P_t' + q_t, \\qquad B_{t+1} = B_t' + q_t$$")
     st.markdown("Bei Auffüllen nach dem Buchbestand ist $B_t = S$ zu jedem Tagesanfang und $X_t = S - P_t$; ohne Zählung gilt $X_{t+1} = X_t + A_t$, mit Zählung $X_{t+1} = 0$. Anfangszustand: $P_1 = B_1 = S$, $X_1 = 0$.")
-    st.markdown("**Kosten je Tag** (mit $p = 1$ als Einheit; $K$ ist eine Zufallsgröße, die Zahlen der Demo sind ihr Erwartungswert bzw. das Mittel über simulierte Artikel; die Lagerkosten gelten für $P_t'$, den Bestand vor dem Auffüllen):")
+    st.markdown("**Kosten je Tag** (mit $p = 1$ als Recheneinheit, ein entgangener Verkauf, weder Umsatz noch Marge; $K$ ist eine Zufallsgröße, die Zahlen der Demo sind ihr Erwartungswert bzw. das Mittel über simulierte Artikel; die Lagerkosten gelten für $P_t'$, den Bestand nach Verkauf und Schwund vor dem Auffüllen, eine Festlegung der Demo ohne weitere Begründung):")
     st.markdown("$$K = \\frac{1}{H}\\Big(p \\sum_{t=1}^{H} (D_t - y_t) \\;+\\; h \\sum_{t=1}^{H} P_t' \\;+\\; c\\, Z\\Big), \\qquad H = 364$$")
     st.markdown("**Filter:** Überzeugung $b(p)$ über den wahren Bestand, nach einem beobachteten Verkauf $y$:")
     st.markdown("$$b'(p) \\;\\propto\\; b(p)\\, \\ell(y \\mid p), \\qquad \\ell(y \\mid p) = \\begin{cases} \\Pr(D = y) & y < p \\\\ \\Pr(D \\ge p) & y = p \\\\ 0 & y > p \\end{cases}$$")

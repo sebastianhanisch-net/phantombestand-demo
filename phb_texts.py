@@ -8,7 +8,7 @@ erfundene Rate je Stück und Tag), bleiben im **Buchbestand** stehen und fehlen 
 englisch phantom inventory). Aufgefüllt wird nach dem Buchbestand, also zu wenig.
 
 Verglichen werden die Regeln nach ihren **Kosten**: Zählarbeit plus entgangene Verkäufe (dazu kleine Lagerkosten), gemessen in Einheiten eines entgangenen Verkaufs. Ein entgangener Verkauf kostet 1,
-eine Zählung zunächst ebenfalls 1 (der Zählpreis, einstellbar); wie viel das in Euro wäre, sagt die Demo nicht.
+eine Zählung zunächst ebenfalls 1 (der Zählpreis, einstellbar). Das ist nur eine Recheneinheit, weder Umsatz noch Marge; wie viel das in Euro wäre, sagt die Demo nicht.
 
 Die Demo fragt dreimal: **Was kostet der falsche Bestand?** und **Wann lohnt das Zählen, wann gar nicht?** (die ersten beiden Reiter), **Wann reicht Schätzen?**
 (Reiter 3: ein Filter, englisch Bayes filter, schätzt den wahren Bestand aus den Verkäufen). *Anwendungsbeispiel, keine Beratung; alle Daten sind erfunden*:
@@ -16,8 +16,8 @@ Schwundraten und Kosten sind Modellannahmen, keine Handelsdaten, und keine Zahl 
 Expander **🔧 Wie wir das erreichen – vollständiger Methodenvergleich**, **🚧 Was die Demo nicht zeigt** und **📐 Mathematische Formulierung**.
 """
 
-KOSTEN_ANNAHME = (f"Kosten je Tag in Einheiten eines entgangenen Verkaufs (Verkaufswert p = 1): Kosten = (entgangene Nachfrage + h · Bestand nach Schwund + c · Zählungen) / {C.HORIZONT} Tage. "
-                  "Die Lagerkosten gelten für den Bestand nach Verkauf und Schwund, vor dem Auffüllen desselben Tages. "
+KOSTEN_ANNAHME = (f"Kosten je Tag in Einheiten eines entgangenen Verkaufs (p = 1 ist nur die Recheneinheit, weder Umsatz noch Marge noch ein Eurobetrag): Kosten = (p · entgangene Nachfrage + h · Bestand nach Schwund + c · Zählungen) / {C.HORIZONT} Tage. "
+                  "Die Lagerkosten gelten für den Bestand nach Verkauf und Schwund, vor dem Auffüllen desselben Tages; das ist eine Festlegung der Demo und nicht weiter begründet, und eine Umstellung auf den Bestand nach dem Auffüllen würde die Befunde ändern und ist nicht gerechnet. "
                   "Am Ende des Jahres gibt es genau eine Jahresinventur, die in jeder Regel anfällt und den Zählpreis c kostet, auch beim Filter; nur beim Orakel kostet jede Zählung 0, auch diese.")
 
 REGELN_TABELLE = """
@@ -76,11 +76,15 @@ GRENZEN = """
 * **Nur negative Fehler.** Fehlbuchungen nach oben (das System zeigt weniger, als da ist), Falschwahl an der Kasse und Verderb sind nicht modelliert.
 * **Ein Artikel, Lieferzeit 0.** Mehrere Artikel mit gemeinsamer Zählung (Zählpreis je Gang), Lieferzeit, Regal gegen Lager, Mindestmengen und Auffüllen in Packungen fehlen.
 * **Nachfrage Poisson, konstant.** Ein Wochenprofil, Aktionen und Saison sind nicht Teil dieser Demo.
+* **Lagerkostenbasis und Recheneinheit.** Die Lagerkosten gelten für den Bestand nach Verkauf und Schwund, vor dem Auffüllen desselben Tages; das ist eine Festlegung der Demo und nicht weiter begründet.
+  Eine Umstellung auf den Bestand nach dem Auffüllen würde die Befunde ändern und ist nicht gerechnet. Der Satz p = 1 ist nur die Recheneinheit (ein entgangener Verkauf); er ist weder Umsatz noch Marge
+  noch ein Eurobetrag, und die Kosten der Demo sind keine Geldbeträge.
 * **Die Schwundrate ist eine Annahme.** In der Literatur ist dokumentiert, dass Buch und Regal auseinanderlaufen: Bei einem britischen Händler waren 39,4 % der Zählsätze negativ
-  (das System zeigte also mehr als vorhanden; Rekik u. a., ein Händler, 11 Läden, Volltext gelesen). Eine Rate je Stück und Tag lässt sich daraus nicht ableiten: Diese Demo übernimmt
+  (das System zeigte also mehr als vorhanden; Rekik u. a. 2026, Journal of Business Logistics 47(3), ein Händler, 11 Läden, Volltext der arXiv-Fassung gelesen). Eine Rate je Stück und Tag lässt sich daraus nicht ableiten: Diese Demo übernimmt
   keine Feldzahl als eigene Aussage.
-* **Quellen im Abstract-Stand.** Dass Buch und Regal in der Praxis abweichen (DeHoratius/Raman 2008), die Regelform „Inspektion nach Schwelle“ (Kök/Shang 2007) und die Schätzung des
-  Bestands aus Verkäufen (DeHoratius/Mersereau/Schrage 2008) sind bekannt; gelesen ist nur die Kurzfassung. Die Demo behauptet keine Neuheit der Methode.
+* **Quellen im Abstract-Stand.** Dass Buch und Regal in der Praxis abweichen (DeHoratius/Raman 2008, Management Science 54(4):627–641), die Regelform „Inspektion nach Schwelle“ (Kök/Shang 2007,
+  Manufacturing & Service Operations Management 9(2):185–205) und die Schätzung des Bestands aus Verkäufen (DeHoratius/Mersereau/Schrage 2008, Manufacturing & Service Operations Management 10(2):257–277)
+  sind bekannt; gelesen ist nur die Kurzfassung. Die Demo behauptet keine Neuheit der Methode.
 * **Ein Artikel, eine Rate.** Die Zellen und das Zufallsraster sind Rechenbeispiele über erfundene Raten, keine Stichprobe von Artikeln; die Zählungen („89 von 120“) gelten für diese 120 Zufallsinstanzen bei Zählpreis 1 und Lagerkosten 0,05.
 * **Filter und Inventur sind nicht gleich informiert.** Der Filter kennt Schwundrate und Nachfrage; die Inventur braucht beides nicht. Der Filter braucht Annahmen über Schwundrate und Nachfrage und gilt nur im Modell (ein Artikel, Lieferzeit 0); in den 24 geprüften Varianten falscher Annahmen (Rate Faktor 0,25 bis 4, μ Faktor 0,7 und 1,4, in 4 Zellen mit (μ; θ) = (1; 2 %), (1; 5 %), (0,5; 2 %), (2; 2 %)) blieb er in 23 billiger als die beste Inventur.
 """

@@ -79,3 +79,41 @@ def test_quellen_mit_lesestufe():
     assert "39,4 %" in README and "11 Läden" in README
     for verboten in ("65 %", "41 %", "+11 %"):
         assert verboten not in README, verboten
+
+
+def test_lagerkostenbasis_ist_als_festlegung_der_demo_offen_benannt():
+    """Entscheidung 2026-12-07: Basis bleibt (Bestand nach Verkauf und Schwund, vor dem Auffüllen); kein Zahlenwert ändert sich, die Begründung fehlt offen."""
+    app = (ROOT / "app.py").read_text(encoding="utf-8")
+    glatt = _glatt(README)
+    for text in (glatt, _glatt(T.GRENZEN), _glatt(T.KOSTEN_ANNAHME)):
+        assert "Festlegung der Demo und nicht weiter begründet" in text
+        assert "Umstellung auf den Bestand nach dem Auffüllen würde die Befunde ändern und ist nicht gerechnet" in text
+    assert "Festlegung der Demo, nicht weiter begründet" in app and "Festlegung der Demo ohne weitere Begründung" in app
+
+
+def test_p_ist_nur_recheneinheit_weder_umsatz_noch_marge_noch_euro():
+    app = (ROOT / "app.py").read_text(encoding="utf-8")
+    for name, text in (("README", README), ("app", app), ("phb_texts", T.EINLEITUNG + T.KOSTEN_ANNAHME + T.GRENZEN)):
+        assert "Verkaufswert" not in text and "Strafkostensatz" not in text, name
+    glatt = _glatt(README)
+    assert "p = 1 als reiner Recheneinheit" in glatt and "weder Umsatz noch Marge noch ein Eurobetrag" in glatt
+    assert "weder Umsatz noch Marge noch ein Eurobetrag" in T.KOSTEN_ANNAHME and "weder Umsatz noch Marge" in T.EINLEITUNG
+    assert "weder Umsatz noch Marge noch ein Eurobetrag" in app and "Recheneinheit, ein entgangener Verkauf, weder Umsatz noch Marge" in app
+
+
+def test_quellen_mit_titel_fundstelle_und_ehrlicher_lesestufe():
+    quellen = _glatt(README.split("## Quellen", 1)[1].split("\n## ", 1)[0])
+    grenzen = _glatt(T.GRENZEN)
+    zeilen = [
+        ("Inventory record inaccuracy in grocery retailing: Impact of promotions and product perishability, and targeted effect of audits", "Journal of Business Logistics 47(3), e70079, 2026, doi 10.1111/jbl.70079", "Volltext der arXiv-Fassung"),
+        ("Inventory Record Inaccuracy: An Empirical Analysis", "Management Science 54(4), 2008, S. 627–641, doi 10.1287/mnsc.1070.0789", "Verlagsseite nicht erreichbar, Volltext nicht gelesen"),
+        ("Inspection and Replenishment Policies for Systems with Inventory Record Inaccuracy", "9(2), 2007, S. 185–205, doi 10.1287/msom.1060.0136", "Abstract"),
+        ("Retail Inventory Management When Records Are Inaccurate", "10(2), 2008, S. 257–277, doi 10.1287/msom.1070.0203", "Volltext nicht gelesen"),
+        ("Execution: The Missing Link in Retail Operations", "California Management Review 43(3), 2001, S. 136–152", "nur Sekundärquelle"),
+    ]
+    for titel, fundstelle, stufe in zeilen:
+        assert titel in quellen and fundstelle in quellen and stufe in quellen, titel
+    for kurz in ("Journal of Business Logistics 47(3)", "Management Science 54(4):627–641", "Manufacturing & Service Operations Management 9(2):185–205",
+                 "Manufacturing & Service Operations Management 10(2):257–277"):
+        assert kurz in grenzen and kurz in _glatt(README), kurz       # App-Text und README nennen dieselbe Fundstelle
+    assert "Kang/Gershwin 2005" in quellen and "Chen/Mersereau 2015" in quellen and "nicht gelesen" in quellen and "Titel und Fundstelle nicht geprüft" in quellen
