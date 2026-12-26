@@ -79,12 +79,13 @@ GRENZEN = """
 * **Lagerkostenbasis und Recheneinheit.** Die Lagerkosten gelten für den Bestand nach Verkauf und Schwund, vor dem Auffüllen desselben Tages; das ist eine Festlegung der Demo und nicht weiter begründet.
   Eine Umstellung auf den Bestand nach dem Auffüllen würde die Befunde ändern und ist nicht gerechnet. Der Satz p = 1 ist nur die Recheneinheit (ein entgangener Verkauf); er ist weder Umsatz noch Marge
   noch ein Eurobetrag, und die Kosten der Demo sind keine Geldbeträge.
-* **Die Schwundrate ist eine Annahme.** In der Literatur ist dokumentiert, dass Buch und Regal auseinanderlaufen: Bei einem britischen Händler waren 39,4 % der Zählsätze negativ
-  (das System zeigte also mehr als vorhanden; Rekik u. a. 2026, Journal of Business Logistics 47(3), ein Händler, 11 Läden, Volltext der arXiv-Fassung gelesen). Eine Rate je Stück und Tag lässt sich daraus nicht ableiten: Diese Demo übernimmt
+* **Die Schwundrate ist eine Annahme.** In der Literatur ist dokumentiert, dass Buch und Regal auseinanderlaufen: In 11 Läden eines britischen Lebensmittelhändlers waren 39,4 % der gezählten Bestandssätze negativ
+  (das System zeigte also mehr als vorhanden; Rekik u. a. 2026, Journal of Business Logistics 47(3), Volltext der arXiv-Fassung gelesen). Dieselbe Arbeit berichtet, dass DeHoratius und Raman (2008, Management Science
+  54(4):627–641) in 37 Filialen eines US-Händlers Abweichungen zwischen Buch und Regal untersucht haben (hier nach Rekik u. a. zitiert). Eine Rate je Stück und Tag lässt sich daraus nicht ableiten: Diese Demo übernimmt
   keine Feldzahl als eigene Aussage.
-* **Quellen im Abstract-Stand.** Dass Buch und Regal in der Praxis abweichen (DeHoratius/Raman 2008, Management Science 54(4):627–641), die Regelform „Inspektion nach Schwelle“ (Kök/Shang 2007,
-  Manufacturing & Service Operations Management 9(2):185–205) und die Schätzung des Bestands aus Verkäufen (DeHoratius/Mersereau/Schrage 2008, Manufacturing & Service Operations Management 10(2):257–277)
-  sind bekannt; gelesen ist nur die Kurzfassung. Die Demo behauptet keine Neuheit der Methode.
+* **Die Methode ist nicht neu.** Dass unbemerkter Schwund die Nachbestellung einfrieren kann, zeigen Kang und Gershwin in einer Simulation (IIE Transactions 37(9):843–859, 2005; gelesen in der Manuskriptfassung von 2004).
+  Farias, Li und Peng (arXiv 2006.13126) nennen Kök und Shang (2007, Manufacturing & Service Operations Management 9(2):185–205) und DeHoratius, Mersereau und Schrage (2008, Manufacturing & Service Operations Management
+  10(2):257–277) als Verfahren, die aus dem Verkaufsverlauf eines einzelnen Artikels Bestandsfehler erkennen oder ihre Folgen mindern; diese beiden Arbeiten sind nicht selbst gelesen. Die Demo behauptet keine Neuheit der Methode.
 * **Ein Artikel, eine Rate.** Die Zellen und das Zufallsraster sind Rechenbeispiele über erfundene Raten, keine Stichprobe von Artikeln; die Zählungen („89 von 120“) gelten für diese 120 Zufallsinstanzen bei Zählpreis 1 und Lagerkosten 0,05.
 * **Filter und Inventur sind nicht gleich informiert.** Der Filter kennt Schwundrate und Nachfrage; die Inventur braucht beides nicht. Der Filter braucht Annahmen über Schwundrate und Nachfrage und gilt nur im Modell (ein Artikel, Lieferzeit 0); in den 24 geprüften Varianten falscher Annahmen (Rate Faktor 0,25 bis 4, μ Faktor 0,7 und 1,4, in 4 Zellen mit (μ; θ) = (1; 2 %), (1; 5 %), (0,5; 2 %), (2; 2 %)) blieb er in 23 billiger als die beste Inventur.
 """

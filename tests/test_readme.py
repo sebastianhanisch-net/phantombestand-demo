@@ -75,7 +75,7 @@ def test_korrigierte_aussagen_der_aussagenpruefung_stehen_in_readme_und_app():
 
 def test_quellen_mit_lesestufe():
     quellen = README.split("## Quellen", 1)[1].split("\n## ", 1)[0]
-    assert "Volltext" in quellen and quellen.count("Abstract") >= 3
+    assert "Volltext" in quellen and "Abstract" not in quellen
     assert "39,4 %" in README and "11 Läden" in README
     for verboten in ("65 %", "41 %", "+11 %"):
         assert verboten not in README, verboten
@@ -106,14 +106,14 @@ def test_quellen_mit_titel_fundstelle_und_ehrlicher_lesestufe():
     grenzen = _glatt(T.GRENZEN)
     zeilen = [
         ("Inventory record inaccuracy in grocery retailing: Impact of promotions and product perishability, and targeted effect of audits", "Journal of Business Logistics 47(3), e70079, 2026, doi 10.1111/jbl.70079", "Volltext der arXiv-Fassung"),
-        ("Inventory Record Inaccuracy: An Empirical Analysis", "Management Science 54(4), 2008, S. 627–641, doi 10.1287/mnsc.1070.0789", "Verlagsseite nicht erreichbar, Volltext nicht gelesen"),
-        ("Inspection and Replenishment Policies for Systems with Inventory Record Inaccuracy", "9(2), 2007, S. 185–205, doi 10.1287/msom.1060.0136", "Abstract"),
-        ("Retail Inventory Management When Records Are Inaccurate", "10(2), 2008, S. 257–277, doi 10.1287/msom.1070.0203", "Volltext nicht gelesen"),
-        ("Execution: The Missing Link in Retail Operations", "California Management Review 43(3), 2001, S. 136–152", "nur Sekundärquelle"),
+        ("Information Inaccuracy in Inventory Systems: Stock Loss and Stockout", "IIE Transactions 37(9), 2005, S. 843–859, doi 10.1080/07408170590969861", "Manuskriptfassung vom 23. August 2004"),
+        ("Fixing Inventory Inaccuracies At Scale", "arXiv 2006.13126, dritte Fassung", "nicht selbst gelesen"),
     ]
     for titel, fundstelle, stufe in zeilen:
         assert titel in quellen and fundstelle in quellen and stufe in quellen, titel
     for kurz in ("Journal of Business Logistics 47(3)", "Management Science 54(4):627–641", "Manufacturing & Service Operations Management 9(2):185–205",
                  "Manufacturing & Service Operations Management 10(2):257–277"):
         assert kurz in grenzen and kurz in _glatt(README), kurz       # App-Text und README nennen dieselbe Fundstelle
-    assert "Kang/Gershwin 2005" in quellen and "Chen/Mersereau 2015" in quellen and "nicht gelesen" in quellen and "Titel und Fundstelle nicht geprüft" in quellen
+    # nur nach einer gelesenen Arbeit zitierte Werke sind als solche gekennzeichnet
+    assert "Nach dieser Arbeit zitiert" in quellen and "Beide nach Farias, Li und Peng zitiert" in quellen
+    assert "nach Rekik u. a. zitiert" in grenzen and "diese beiden Arbeiten sind nicht selbst gelesen" in grenzen
